@@ -1,0 +1,12 @@
+.container { max-width: 560px; margin: 2rem auto; font-family: system-ui, Arial, sans-serif; }
+h1 { margin-bottom: 1rem; }
+
+.add-form { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.add-form input { flex: 1; padding: .5rem; border: 1px solid #ddd; border-radius: 6px; }
+.add-form button { padding: .5rem .9rem; }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.row { display: flex; justify-content: space-between; align-items: center; padding: .6rem .8rem; border: 1px solid #eee; border-radius: 8px; }
+.todo { display: flex; align-items: center; gap: .6rem; }
+.done { text-decoration: line-through; opacity: .7; }
+.error { color: #b00020; }

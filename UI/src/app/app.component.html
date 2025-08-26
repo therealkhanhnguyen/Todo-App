@@ -1,0 +1,41 @@
+<main class="container">
+  <h1>Todos App by Khanh Nguyen</h1>
+
+  <form class="add-form" (submit)="createTodo($event)">
+    <input
+      type="text"
+      placeholder="What needs to be done?"
+      [(ngModel)]="newTitle"
+      name="title"
+    />
+    <button type="submit">Add</button>
+  </form>
+
+  @if (loading) {
+    <p>Loading...</p>
+  }
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (!loading && todos.length === 0) {
+    <p>No todos yet.</p>
+  }
+
+  <ul class="list">
+    @for (t of todos; track t.id) {
+      <li class="row">
+        <label class="todo">
+          <input
+            type="checkbox"
+            [checked]="t.done"
+            (change)="toggleDonePatch(t)"
+          />
+          <span class="{{ t.done ? 'done' : '' }}">{{ t.title }}</span>
+        </label>
+        <button (click)="remove(t)">Delete</button>
+      </li>
+    }
+  </ul>
+</main>
